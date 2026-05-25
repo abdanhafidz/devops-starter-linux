@@ -1,0 +1,20 @@
+secrets/
+*.env
+# Ignore node_modules if this is a Node.js project
+node_modules/
+# Ignore build artifacts if this is a compiled project
+dist/
+build/
+# Ignore logs
+logs/
+*.log
+# Ignore temporary files
+tmp/
+*.tmp
+# Ignore IDE specific files
+.idea/
+.vscode/
+# Ignore OS specific files  
+.DS_Store
+Thumbs.db
+

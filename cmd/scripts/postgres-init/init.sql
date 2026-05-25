@@ -1,0 +1,8 @@
+CREATE DATABASE vps_dev;
+CREATE DATABASE vps_production;
+
+CREATE USER vps_dev_user WITH PASSWORD :'DEV_PASSWORD';
+CREATE USER vps_prod_user WITH PASSWORD :'PROD_PASSWORD';
+
+GRANT ALL PRIVILEGES ON DATABASE vps_dev TO vps_dev_user;
+GRANT ALL PRIVILEGES ON DATABASE vps_production TO vps_prod_user;

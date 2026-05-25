@@ -1,0 +1,412 @@
+version: "3.8"
+
+secrets:
+  postgres_password:
+    file: ./cmd/config/secrets/postgres/PG_PASSWORD
+  postgres_user:
+    file: ./cmd/config/secrets/postgres/PG_USER
+  postgres_db:
+    file: ./cmd/config/secrets/postgres/PG_DB
+  # ===== DEV =====
+  backend_development_db_host:
+    file: ./cmd/config/secrets/backend-development/DB_HOST
+  backend_development_db_name:
+    file: ./cmd/config/secrets/backend-development/DB_NAME
+  backend_development_db_user:
+    file: ./cmd/config/secrets/backend-development/DB_USER
+  backend_development_db_password:
+    file: ./cmd/config/secrets/backend-development/DB_PASSWORD
+  backend_development_db_port:
+    file: ./cmd/config/secrets/backend-development/DB_PORT
+  backend_development_host_address:
+    file: ./cmd/config/secrets/backend-development/HOST_ADDRESS
+  backend_development_host_port:
+    file: ./cmd/config/secrets/backend-development/HOST_PORT
+  backend_development_jwt_secret_key:
+    file: ./cmd/config/secrets/backend-development/JWT_SECRET_KEY
+  backend_development_log_path:
+    file: ./cmd/config/secrets/backend-development/LOG_PATH
+  backend_development_salt:
+    file: ./cmd/config/secrets/backend-development/SALT
+  backend_development_supabase_url:
+    file: ./cmd/config/secrets/backend-development/SUPABASE_URL
+  backend_development_supabase_service_key:
+    file: ./cmd/config/secrets/backend-development/SUPABASE_SERVICE_KEY
+  backend_development_supabase_bucket_name:
+    file: ./cmd/config/secrets/backend-development/SUPABASE_BUCKET_NAME
+  backend_development_xendit_api_key:
+    file: ./cmd/config/secrets/backend-development/XENDIT_API_KEY
+  backend_development_mayar_api_key:
+    file: ./cmd/config/secrets/backend-development/MAYAR_API_KEY
+  backend_development_smtp_host:
+    file: ./cmd/config/secrets/backend-development/SMTP_HOST
+  backend_development_smtp_port:
+    file: ./cmd/config/secrets/backend-development/SMTP_PORT
+  backend_development_smtp_password:
+    file: ./cmd/config/secrets/backend-development/SMTP_PASSWORD
+  backend_development_smtp_username:
+    file: ./cmd/config/secrets/backend-development/SMTP_USERNAME
+  backend_development_smtp_sender:
+    file: ./cmd/config/secrets/backend-development/SMTP_SENDER
+  backend_development_seed_super_admin_email:
+    file: ./cmd/config/secrets/backend-development/SEED_SUPERADMIN_EMAIL
+  backend_development_seed_super_admin_username:
+    file: ./cmd/config/secrets/backend-development/SEED_SUPERADMIN_USERNAME
+  backend_development_seed_super_admin_password:
+    file: ./cmd/config/secrets/backend-development/SEED_SUPERADMIN_PASSWORD
+  
+
+
+
+
+  # ===== PROD =====
+  backend_production_db_host:
+    file: ./cmd/config/secrets/backend-production/DB_HOST
+  backend_production_db_name:
+    file: ./cmd/config/secrets/backend-production/DB_NAME
+  backend_production_db_user:
+    file: ./cmd/config/secrets/backend-production/DB_USER
+  backend_production_db_password:
+    file: ./cmd/config/secrets/backend-production/DB_PASSWORD
+  backend_production_db_port:
+    file: ./cmd/config/secrets/backend-production/DB_PORT
+  backend_production_host_address:
+    file: ./cmd/config/secrets/backend-production/HOST_ADDRESS
+  backend_production_host_port:
+    file: ./cmd/config/secrets/backend-production/HOST_PORT
+  backend_production_jwt_secret_key:
+    file: ./cmd/config/secrets/backend-production/JWT_SECRET_KEY
+  backend_production_log_path:
+    file: ./cmd/config/secrets/backend-production/LOG_PATH
+  backend_production_salt:
+    file: ./cmd/config/secrets/backend-production/SALT
+  backend_production_supabase_url:
+    file: ./cmd/config/secrets/backend-production/SUPABASE_URL
+  backend_production_supabase_service_key:
+    file: ./cmd/config/secrets/backend-production/SUPABASE_SERVICE_KEY
+  backend_production_supabase_bucket_name:
+    file: ./cmd/config/secrets/backend-production/SUPABASE_BUCKET_NAME
+  backend_production_xendit_api_key:
+    file: ./cmd/config/secrets/backend-production/XENDIT_API_KEY
+  backend_production_mayar_api_key:
+    file: ./cmd/config/secrets/backend-production/MAYAR_API_KEY
+  backend_production_smtp_host:
+    file: ./cmd/config/secrets/backend-production/SMTP_HOST
+  backend_production_smtp_port:
+    file: ./cmd/config/secrets/backend-production/SMTP_PORT
+  backend_production_smtp_password:
+    file: ./cmd/config/secrets/backend-production/SMTP_PASSWORD
+  backend_production_smtp_username:
+    file: ./cmd/config/secrets/backend-production/SMTP_USERNAME
+  backend_production_smtp_sender:
+    file: ./cmd/config/secrets/backend-production/SMTP_SENDER
+  backend_production_seed_super_admin_email:
+    file: ./cmd/config/secrets/backend-production/SEED_SUPERADMIN_EMAIL
+  backend_production_seed_super_admin_username:
+    file: ./cmd/config/secrets/backend-production/SEED_SUPERADMIN_USERNAME
+  backend_production_seed_super_admin_password:
+    file: ./cmd/config/secrets/backend-production/SEED_SUPERADMIN_PASSWORD
+
+  # ===== FRONTEND PROD =====
+  frontend_production_google_client_id:
+    file: ./cmd/config/secrets/frontend-production/GOOGLE_CLIENT_ID
+
+  frontend_production_google_client_secret:
+    file: ./cmd/config/secrets/frontend-production/GOOGLE_CLIENT_SECRET
+
+  frontend_production_nextauth_secret:
+    file: ./cmd/config/secrets/frontend-production/NEXTAUTH_SECRET
+
+  frontend_production_node_env:
+    file: ./cmd/config/secrets/frontend-production/NODE_ENV
+
+  frontend_production_next_public_api_base_url:
+    file: ./cmd/config/secrets/frontend-production/NEXT_PUBLIC_API_BASE_URL
+    
+  # ===== FRONTEND DEV =====
+  frontend_development_google_client_id:
+    file: ./cmd/config/secrets/frontend-development/GOOGLE_CLIENT_ID
+
+  frontend_development_google_client_secret:
+    file: ./cmd/config/secrets/frontend-development/GOOGLE_CLIENT_SECRET
+
+  frontend_development_nextauth_secret:
+    file: ./cmd/config/secrets/frontend-development/NEXTAUTH_SECRET
+
+  frontend_development_node_env:
+    file: ./cmd/config/secrets/frontend-development/NODE_ENV
+
+  frontend_development_next_public_api_base_url:
+    file: ./cmd/config/secrets/frontend-development/NEXT_PUBLIC_API_BASE_URL
+  ## SUPABASE
+  supabase_db_user:
+    file : ./cmd/config/secrets/supabase/DB_USER
+  supabase_db_password:
+    file : ./cmd/config/secrets/supabase/DB_PASSWORD
+  supabase_db_name:
+    file : ./cmd/config/secrets/supabase/DB_NAME
+  ## STORAGE
+  storage_anon_key:
+    file : ./cmd/config/secrets/storage/ANON_KEY
+  storage_service_key:
+    file : ./cmd/config/secrets/storage/SERVICE_KEY
+  storage_jwt_key:
+    file : ./cmd/config/secrets/storage/JWT_KEY
+
+
+
+services:
+
+  # ============================
+  # DATABASE
+  # ============================
+  postgres_production:
+    image: postgres:15
+    restart: unless-stopped
+    secrets:
+      - postgres_db
+      - postgres_user
+      - postgres_password
+      - backend_production_db_name
+      - backend_production_db_password
+      - backend_production_db_user
+      - supabase_db_name
+      - supabase_db_password
+      - supabase_db_user
+      - storage_jwt_key
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_USER_FILE: /run/secrets/postgres_user
+      POSTGRES_DB_FILE: /run/secrets/postgres_db
+      PGRST_JWT_SECRET: /run/secrets/storage_jwt_key
+    volumes:
+      - pg_data_prod:/var/lib/postgresql/data
+      - ./app/databases/postgres/init_db:/docker-entrypoint-initdb.d
+    networks:
+      - vps-internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $(cat /run/secrets/postgres_user) -d $(cat /run/secrets/postgres_db)"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ============================
+  # BACKEND - DEVELOPMENT
+  # ============================
+  backend_production:
+    build: ./app/backend-production
+    depends_on:
+      postgres_production:
+        condition: service_healthy
+    secrets:
+      - backend_production_db_host
+      - backend_production_db_name
+      - backend_production_db_user
+      - backend_production_db_password
+      - backend_production_db_port
+      - backend_production_host_address
+      - backend_production_host_port
+      - backend_production_jwt_secret_key
+      - backend_production_log_path
+      - backend_production_salt
+      - backend_production_supabase_url
+      - backend_production_supabase_service_key
+      - backend_production_supabase_bucket_name
+      - backend_production_xendit_api_key
+      - backend_production_smtp_host
+      - backend_production_smtp_password
+      - backend_production_smtp_port
+      - backend_production_smtp_sender
+      - backend_production_smtp_username
+      - backend_production_mayar_api_key
+      - backend_production_seed_super_admin_email
+      - backend_production_seed_super_admin_username
+      - backend_production_seed_super_admin_password
+    environment:
+      DB_HOST_FILE: /run/secrets/backend_production_db_host
+      DB_NAME_FILE: /run/secrets/backend_production_db_name
+      DB_USER_FILE: /run/secrets/backend_production_db_user
+      DB_PASSWORD_FILE: /run/secrets/backend_production_db_password
+      DB_PORT_FILE: /run/secrets/backend_production_db_port
+      HOST_ADDRESS_FILE: /run/secrets/backend_production_host_address
+      HOST_PORT_FILE: /run/secrets/backend_production_host_port
+      JWT_SECRET_KEY_FILE: /run/secrets/backend_production_jwt_secret_key
+      LOG_PATH_FILE: /run/secrets/backend_production_log_path
+      SALT_FILE_FILE: /run/secrets/backend_production_salt
+      SUPABASE_URL_FILE: /run/secrets/backend_production_supabase_url
+      SUPABASE_SERVICE_KEY_FILE: /run/secrets/backend_production_supabase_service_key
+      SUPABASE_BUCKET_NAME_FILE: /run/secrets/backend_production_supabase_bucket_name
+      XENDIT_API_KEY_FILE: /run/secrets/backend_production_xendit_api_key
+      SMTP_HOST_FILE: /run/secrets/backend_production_smtp_host
+      SMTP_PORT_FILE: /run/secrets/backend_production_smtp_port
+      SMTP_PASSWORD_FILE: /run/secrets/backend_production_smtp_password
+      SMTP_SENDER_FILE: /run/secrets/backend_production_smtp_sender
+      SMTP_USERNAME_FILE: /run/secrets/backend_production_smtp_username
+      MAYAR_API_KEY_FILE: /run/secrets/backend_production_mayar_api_key
+      SEED_SUPERADMIN_EMAIL_FILE: /run/secrets/backend_production_seed_super_admin_email
+      SEED_SUPERADMIN_USERNAME_FILE: /run/secrets/backend_production_seed_super_admin_username
+      SEED_SUPERADMIN_PASSWORD_FILE: /run/secrets/backend_production_seed_super_admin_password
+    networks:
+      - vps-internal
+
+  # ============================
+  # BACKEND - DEVELOPMENT
+  # ============================
+  backend_development:
+    build: ./app/backend-development
+    secrets:
+      - backend_development_db_host
+      - backend_development_db_name
+      - backend_development_db_user
+      - backend_development_db_password
+      - backend_development_db_port
+      - backend_development_host_address
+      - backend_development_host_port
+      - backend_development_jwt_secret_key
+      - backend_development_log_path
+      - backend_development_salt
+      - backend_development_supabase_url
+      - backend_development_supabase_service_key
+      - backend_development_supabase_bucket_name
+      - backend_development_xendit_api_key
+      - backend_development_smtp_host
+      - backend_development_smtp_password
+      - backend_development_smtp_port
+      - backend_development_smtp_sender
+      - backend_development_smtp_username
+      - backend_development_mayar_api_key
+      - backend_development_seed_super_admin_email
+      - backend_development_seed_super_admin_username
+      - backend_development_seed_super_admin_password
+    environment:
+      DB_HOST_FILE: /run/secrets/backend_development_db_host
+      DB_NAME_FILE: /run/secrets/backend_development_db_name
+      DB_USER_FILE: /run/secrets/backend_development_db_user
+      DB_PASSWORD_FILE: /run/secrets/backend_development_db_password
+      DB_PORT_FILE: /run/secrets/backend_development_db_port
+      HOST_ADDRESS_FILE: /run/secrets/backend_development_host_address
+      HOST_PORT_FILE: /run/secrets/backend_development_host_port
+      JWT_SECRET_KEY_FILE: /run/secrets/backend_development_jwt_secret_key
+      LOG_PATH_FILE: /run/secrets/backend_development_log_path
+      SALT_FILE: /run/secrets/backend_development_salt
+      SUPABASE_URL_FILE: /run/secrets/backend_development_supabase_url
+      SUPABASE_SERVICE_KEY_FILE: /run/secrets/backend_development_supabase_service_key
+      SUPABASE_BUCKET_NAME_FILE: /run/secrets/backend_development_supabase_bucket_name
+      XENDIT_API_KEY_FILE: /run/secrets/backend_development_xendit_api_key
+      SMTP_HOST_FILE: /run/secrets/backend_development_smtp_host
+      SMTP_PORT_FILE: /run/secrets/backend_development_smtp_port
+      SMTP_PASSWORD_FILE: /run/secrets/backend_development_smtp_password
+      SMTP_SENDER_FILE: /run/secrets/backend_development_smtp_sender
+      SMTP_USERNAME_FILE: /run/secrets/backend_development_smtp_username
+      MAYAR_API_KEY_FILE: /run/secrets/backend_development_mayar_api_key
+      SEED_SUPERADMIN_EMAIL_FILE: /run/secrets/backend_development_seed_super_admin_email
+      SEED_SUPERADMIN_USERNAME_FILE: /run/secrets/backend_development_seed_super_admin_username
+      SEED_SUPERADMIN_PASSWORD_FILE: /run/secrets/backend_development_seed_super_admin_password
+    networks:
+      - vps-internal
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: nginx
+    restart: unless-stopped
+    depends_on:
+      - backend_production
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./app/networking/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./app/networking/certbot/www:/var/www/certbot
+      - ./app/networking/certbot/conf:/etc/letsencrypt
+    networks:
+      - vps-internal
+
+  frontend_production:
+    build:
+      context: ./app/frontend-production
+      args:
+        NEXT_PUBLIC_ENV: production
+    environment:
+      GOOGLE_CLIENT_ID_FILE: /run/secrets/frontend_production_google_client_id
+      GOOGLE_CLIENT_SECRET_FILE: /run/secrets/frontend_production_google_client_secret
+      NEXTAUTH_SECRET_FILE: /run/secrets/frontend_production_nextauth_secret
+      NODE_ENV_FILE: /run/secrets/frontend_production_node_env
+      NEXT_PUBLIC_API_BASE_URL_FILE: /run/secrets/frontend_production_next_public_api_base_url
+    secrets:
+      - frontend_production_google_client_id
+      - frontend_production_google_client_secret
+      - frontend_production_nextauth_secret
+      - frontend_production_node_env
+      - frontend_production_next_public_api_base_url
+    networks:
+      - vps-internal
+  frontend_development:
+    build:
+      context: ./app/frontend-development
+      args:
+        NEXT_PUBLIC_ENV: development
+    environment:
+      GOOGLE_CLIENT_ID_FILE: /run/secrets/frontend_development_google_client_id
+      GOOGLE_CLIENT_SECRET_FILE: /run/secrets/frontend_development_google_client_secret
+      NEXTAUTH_SECRET_FILE: /run/secrets/frontend_development_nextauth_secret
+      NODE_ENV_FILE: /run/secrets/frontend_development_node_env
+      NEXT_PUBLIC_API_BASE_URL_FILE: /run/secrets/frontend_development_next_public_api_base_url
+    secrets:
+      - frontend_development_google_client_id
+      - frontend_development_google_client_secret
+      - frontend_development_nextauth_secret
+      - frontend_development_node_env
+      - frontend_development_next_public_api_base_url
+    networks:
+      - vps-internal
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    volumes:
+      - ./app/networking/certbot/www:/var/www/certbot
+      - ./app/networking/certbot/conf:/etc/letsencrypt
+  storage:
+    image: supabase/storage-api
+    depends_on:
+      postgres_production:
+        condition: service_healthy
+    secrets:
+      - storage_anon_key
+      - storage_service_key
+      - storage_jwt_key
+      - supabase_db_name
+      - supabase_db_password
+      - supabase_db_user
+    environment:
+      STORAGE_BACKEND: file
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+    entrypoint: >
+      sh -c "
+        export ANON_KEY=$$(tr -d '\n' < /run/secrets/storage_anon_key)
+        export SERVICE_KEY=$$(tr -d '\n' < /run/secrets/storage_service_key)
+        export JWT_SECRET=$$(tr -d '\n' < /run/secrets/storage_jwt_key)
+        export PGRST_JWT_SECRET=$$(tr -d '\n' < /run/secrets/storage_jwt_key) 
+        export DB_USER=$$(tr -d "\n" < /run/secrets/supabase_db_user)
+        export DB_NAME=$$(cat /run/secrets/supabase_db_name)
+        export DB_PASS=$$(tr -d "\n" < /run/secrets/supabase_db_password)
+        echo "DB_PASS=[$$DB_PASS]"
+        export DATABASE_URL="postgres://$$DB_USER:$$DB_PASS@postgres_production:5432/$$DB_NAME"
+        echo "DATABASE_URL=[$$DATABASE_URL]"
+        exec node dist/index.js
+      "
+    volumes:
+      -  ./app/storage:/var/lib/storage
+    ports:
+      - "5000:5000"
+    networks:
+      - vps-internal
+
+networks:
+  vps-internal:
+    driver: bridge
+
+volumes:
+  pg_data_prod:
